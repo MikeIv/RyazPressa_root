@@ -1,10 +1,5 @@
 import type { Banner, ListResponse } from '#shared/types/api'
-
-/**
- * Диск картинок. В `/api/posts` URL уже абсолютный, в `/api/banners` поле `banner` —
- * ключ на том же selstorage (`2026/10/….jpg`).
- */
-const MEDIA_DISK_ORIGIN = 'https://93508d32-eb35-4424-b8d3-8377d03ffff9.selstorage.ru'
+import { mediaDiskUrl } from '#shared/utils/mediaDiskUrl'
 
 interface BackendBannerItem {
   id?: string | number | null
@@ -12,14 +7,6 @@ interface BackendBannerItem {
   url?: string | null
   alt?: string | null
   target?: string | null
-}
-
-function resolveBannerImageUrl(banner: string): string | null {
-  const value = banner.trim()
-  if (!value) return null
-  if (/^https?:\/\//i.test(value)) return value
-
-  return `${MEDIA_DISK_ORIGIN}/${value.replace(/^\/+/, '')}`
 }
 
 /** Ссылка баннера: абсолютный http(s) или путь сайта. `javascript:` и протокол-relative отбрасываем. */
@@ -30,7 +17,7 @@ function isSafeBannerLink(value: string): boolean {
 }
 
 function normalizeBanner(raw: BackendBannerItem): Banner | null {
-  const imageUrl = raw.banner ? resolveBannerImageUrl(raw.banner) : null
+  const imageUrl = mediaDiskUrl(raw.banner ?? '') || null
   const link = raw.url?.trim() ?? ''
   if (raw.id == null || raw.id === '' || !imageUrl || !isSafeBannerLink(link)) return null
 

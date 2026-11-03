@@ -1,5 +1,6 @@
 import type { Banner } from '#shared/types/api'
 import type { SiteTheme, SocialLink } from '#shared/types/site'
+import { mediaDiskUrl } from '#shared/utils/mediaDiskUrl'
 import { enrichSiteTheme } from '#shared/utils/siteThemeAssets'
 
 /** Тема до ответа `/api/_site`. Цвета совпадают с прод-конфигом ryazpressa.ru. */
@@ -14,15 +15,16 @@ export const ryazpressaTheme: SiteTheme = enrichSiteTheme('ryazpressa', 'Ряз�
 })
 
 /**
- * Запасные баннеры правой колонки (240×480), если `GET /api/banners?placement=right`
- * вернул пустой список или ошибку. Картинки — тот же S3, что у новостей.
+ * Запасные баннеры правой колонки (240×480) — только на ошибке `GET /api/banners?placement=right`.
+ * Пустой список от API считается валидным ответом («баннеров нет»). Картинки — тот же диск,
+ * что у новостей (`mediaDiskUrl`).
  */
 export const ryazpressaHomeBanners: Banner[] = [
   {
     id: 'vojska-bpla',
     link: 'https://ryazpressa.ru/ryazanczev-priglashayut-na-sluzhbu-po-kontraktu-v-podrazdeleniya-bespilotnyh-sistem/',
     image: {
-      url: 'https://93508d32-eb35-4424-b8d3-8377d03ffff9.selstorage.ru/2026/02/banner-vojska-bpla.-16.2.26.jpg',
+      url: mediaDiskUrl('2026/02/banner-vojska-bpla.-16.2.26.jpg'),
       alt: 'Служба по контракту в подразделениях беспилотных систем',
       width: 240,
       height: 480,
@@ -32,7 +34,7 @@ export const ryazpressaHomeBanners: Banner[] = [
     id: 'gosuslugi-dom',
     link: 'https://dom.gosuslugi.ru/',
     image: {
-      url: 'https://93508d32-eb35-4424-b8d3-8377d03ffff9.selstorage.ru/2025/05/gosuslugi.dom.jpg',
+      url: mediaDiskUrl('2025/05/gosuslugi.dom.jpg'),
       alt: 'Госуслуги.Дом',
       width: 240,
       height: 480,
@@ -42,7 +44,7 @@ export const ryazpressaHomeBanners: Banner[] = [
     id: 'mchs-google-play',
     link: 'https://play.google.com/store/apps/details?id=io.citizens.security&yqrid=NVoVbFyvFYb',
     image: {
-      url: 'https://93508d32-eb35-4424-b8d3-8377d03ffff9.selstorage.ru/2025/04/mchs-gp.jpg',
+      url: mediaDiskUrl('2025/04/mchs-gp.jpg'),
       alt: 'Мобильное приложение МЧС России в Google Play',
       width: 240,
       height: 480,
@@ -52,7 +54,7 @@ export const ryazpressaHomeBanners: Banner[] = [
     id: 'mchs-app-store',
     link: 'https://apps.apple.com/us/app/%D0%BC%D1%87%D1%81-%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B8/id1530044766?yqrid=QFj7OUWYxil',
     image: {
-      url: 'https://93508d32-eb35-4424-b8d3-8377d03ffff9.selstorage.ru/2025/04/mchs-appstore.jpg',
+      url: mediaDiskUrl('2025/04/mchs-appstore.jpg'),
       alt: 'Мобильное приложение МЧС России в App Store',
       width: 240,
       height: 480,
@@ -62,7 +64,7 @@ export const ryazpressaHomeBanners: Banner[] = [
     id: 'vybiraj-svoe',
     link: 'https://ryazpressa.ru/category/vybiraj-svoe/',
     image: {
-      url: 'https://93508d32-eb35-4424-b8d3-8377d03ffff9.selstorage.ru/2024/01/vybiraj-svoe.jpeg',
+      url: mediaDiskUrl('2024/01/vybiraj-svoe.jpeg'),
       alt: 'Проект «Выбирай своё!»',
       width: 240,
       height: 480,
@@ -72,7 +74,7 @@ export const ryazpressaHomeBanners: Banner[] = [
     id: 'finombudsman',
     link: 'https://finombudsman.ru/',
     image: {
-      url: 'https://93508d32-eb35-4424-b8d3-8377d03ffff9.selstorage.ru/2024/10/banner-sfu_240x480.jpg',
+      url: mediaDiskUrl('2024/10/banner-sfu_240x480.jpg'),
       alt: 'Финансовый уполномоченный',
       width: 240,
       height: 480,
@@ -82,7 +84,7 @@ export const ryazpressaHomeBanners: Banner[] = [
     id: 'mobilnye-ognevye-gruppy',
     link: 'https://ryazpressa.ru/v-ryazanskoj-oblasti-prodolzhayut-formirovat-mobilnye-ognevye-gruppy/',
     image: {
-      url: 'https://93508d32-eb35-4424-b8d3-8377d03ffff9.selstorage.ru/2026/06/banner-mog.-17.6.26.jpg',
+      url: mediaDiskUrl('2026/06/banner-mog.-17.6.26.jpg'),
       alt: 'Мобильные огневые группы Рязанской области',
       width: 240,
       height: 480,
@@ -92,7 +94,7 @@ export const ryazpressaHomeBanners: Banner[] = [
     id: 'vyhod31',
     link: 'https://xn--31-dlci3c0b2b.xn--p1ai/',
     image: {
-      url: 'https://93508d32-eb35-4424-b8d3-8377d03ffff9.selstorage.ru/2026/08/banner-vyhod31.-28.8.26.jpg',
+      url: mediaDiskUrl('2026/08/banner-vyhod31.-28.8.26.jpg'),
       alt: 'Проект «Выход 31»',
       width: 240,
       height: 480,
@@ -102,7 +104,7 @@ export const ryazpressaHomeBanners: Banner[] = [
     id: 'ncz-rossiya',
     link: 'https://vk.ru/gowithrussia_rzn',
     image: {
-      url: 'https://93508d32-eb35-4424-b8d3-8377d03ffff9.selstorage.ru/2026/10/banner-ncz-rossiya.-2.10.26.jpg',
+      url: mediaDiskUrl('2026/10/banner-ncz-rossiya.-2.10.26.jpg'),
       alt: 'Национальный центр «Россия»',
       width: 240,
       height: 480,

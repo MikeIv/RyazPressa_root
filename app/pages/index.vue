@@ -21,22 +21,21 @@ const { data, pending, error } = useApiFetch<PaginatedResponse<NewsItem>>('/api/
 /** Правая колонка главной. Пустое значение `placement` на API даёт 500. */
 const HOME_BANNERS_PLACEMENT = 'right'
 
-const {
-  data: bannersData,
-  pending: bannersPending,
-  error: bannersError,
-} = useApiFetch<ListResponse<Banner>>('/api/banners', {
+const { data: bannersData, error: bannersError } = useApiFetch<ListResponse<Banner>>('/api/banners', {
   query: { placement: HOME_BANNERS_PLACEMENT },
   key: 'home-banners',
 })
 
-/** Непустой ответ API. Иначе моки; до первого ответа список пустой, чтобы моки не мигали. */
+/**
+ * Баннеры API как есть: пустой ответ значит «баннеров нет», а не ошибку.
+ * Статический набор — только страховка на ошибке запроса (и на случай повторного
+ * рефетча — держим последние полученные данные).
+ */
 const homeBanners = computed(() => {
   const fromApi = bannersData.value?.data
-  if (fromApi?.length) return fromApi
-  if (bannersPending.value && !bannersError.value) return []
+  if (fromApi) return fromApi
 
-  return ryazpressaHomeBanners
+  return bannersError.value ? ryazpressaHomeBanners : []
 })
 
 const allNews = computed(() => data.value?.data ?? [])

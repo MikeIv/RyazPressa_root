@@ -16,6 +16,37 @@ let timer: ReturnType<typeof setInterval> | null = null
 
 const hasMany = computed(() => props.items.length > 1)
 
+/** Домен ссылки — основа для имени баннера, если у картинки пустой `alt`. */
+function bannerLinkHost(link: string): string {
+  if (!/^https?:\/\//i.test(link)) return ''
+
+  try {
+    return new URL(link).hostname
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Имя баннера. `alt` картинки — основной источник; без него ссылка внутри `<a>`
+ * осталась бы без доступного имени (WCAG 4.1.2), поэтому берём домен назначения.
+ */
+function bannerLabel(item: Banner): string {
+  const alt = item.image.alt.trim()
+  if (alt) return alt
+
+  const host = bannerLinkHost(item.link)
+
+  return host ? `Баннер: ${host}` : 'Рекламный баннер'
+}
+
+/** Подпись точки: тот же `alt`, иначе позиция — у кнопки тоже должно быть имя. */
+function bannerDotLabel(item: Banner, index: number): string {
+  const alt = item.image.alt.trim()
+
+  return alt ? `Показать баннер: ${alt}` : `Показать баннер ${index + 1} из ${props.items.length}`
+}
+
 /**
  * Слайды, для которых держим картинку в DOM: активный и оба соседних.
  * Все 9 баннеров весят ≈ 620 КБ, поэтому остальные подгружаются по мере ротации.
@@ -93,6 +124,7 @@ watch([() => props.items.length, prefersReducedMotion], () => {
           :href="item.link"
           :target="item.target"
           :rel="item.target === '_blank' ? 'noopener noreferrer' : undefined"
+          :aria-label="bannerLabel(item)"
         >
           <img
             :class="$style.image"
@@ -111,7 +143,7 @@ watch([() => props.items.length, prefersReducedMotion], () => {
         :key="`dot-${item.id}`"
         type="button"
         :class="[$style.dot, index === activeIndex && $style.dotActive]"
-        :aria-label="`Показать баннер: ${item.image.alt}`"
+        :aria-label="bannerDotLabel(item, index)"
         :aria-current="index === activeIndex"
         @click="selectSlide(index)"
       />
