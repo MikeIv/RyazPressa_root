@@ -87,7 +87,13 @@ watch([() => props.items.length, prefersReducedMotion], () => {
         :key="item.id"
         :class="[$style.slide, index === activeIndex && $style.slideActive]"
       >
-        <a v-if="renderedIndexes.has(index)" :class="$style.link" :href="item.link">
+        <a
+          v-if="renderedIndexes.has(index)"
+          :class="$style.link"
+          :href="item.link"
+          :target="item.target"
+          :rel="item.target === '_blank' ? 'noopener noreferrer' : undefined"
+        >
           <img
             :class="$style.image"
             :src="item.image.url"

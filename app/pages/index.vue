@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { NewsItem, PaginatedMeta, PaginatedResponse } from '#shared/types/api'
+import type { Banner, ListResponse, NewsItem, PaginatedMeta, PaginatedResponse } from '#shared/types/api'
 
 import { ryazpressaHomeBanners, ryazpressaSocialLinks } from '#shared/sites/ryazpressa'
 import { useApi, useApiFetch } from '~/composables/useApi'
@@ -16,6 +16,27 @@ const HOME_FEED_PAGE_SIZE = 20
 const { data, pending, error } = useApiFetch<PaginatedResponse<NewsItem>>('/api/news', {
   query: { perPage: HOME_FEED_PAGE_SIZE },
   key: 'news-home',
+})
+
+/** Правая колонка главной. Пустое значение `placement` на API даёт 500. */
+const HOME_BANNERS_PLACEMENT = 'right'
+
+const {
+  data: bannersData,
+  pending: bannersPending,
+  error: bannersError,
+} = useApiFetch<ListResponse<Banner>>('/api/banners', {
+  query: { placement: HOME_BANNERS_PLACEMENT },
+  key: 'home-banners',
+})
+
+/** Непустой ответ API. Иначе моки; до первого ответа список пустой, чтобы моки не мигали. */
+const homeBanners = computed(() => {
+  const fromApi = bannersData.value?.data
+  if (fromApi?.length) return fromApi
+  if (bannersPending.value && !bannersError.value) return []
+
+  return ryazpressaHomeBanners
 })
 
 const allNews = computed(() => data.value?.data ?? [])
@@ -130,7 +151,7 @@ useHead({
       </template>
 
       <div :class="$style.aside">
-        <BannerSlider :items="ryazpressaHomeBanners" />
+        <BannerSlider :items="homeBanners" />
         <AppSocialLinks :links="ryazpressaSocialLinks" />
         <NewsAsideTodaySkeleton v-if="pending" />
         <NewsAsideToday v-else :items="popularNews" :error="hasError" />

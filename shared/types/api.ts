@@ -64,15 +64,14 @@ export interface NewsListParams {
   period?: NewsListPeriod
 }
 
-/**
- * Баннер (рекламный блок) — картинка-ссылка.
- * На legacy-сайте такие баннеры отдавал Advanced Ads; в API — будущий `GET /api/banners`.
- */
+/** Баннер — картинка-ссылка. Список: `GET /api/banners?placement=right`. */
 export interface Banner {
   id: string
   /** Внешняя или внутренняя ссылка баннера. */
   link: string
   image: ImageAsset
+  /** `_blank` — открыть в новой вкладке (`rel` выставляет слайдер). */
+  target?: '_blank'
 }
 
 /** Элемент фотогалереи. */

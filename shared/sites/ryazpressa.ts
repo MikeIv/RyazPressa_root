@@ -14,12 +14,8 @@ export const ryazpressaTheme: SiteTheme = enrichSiteTheme('ryazpressa', 'Ряз�
 })
 
 /**
- * Баннеры правой колонки главной (240×480, картинки — тот же S3, что у новостей).
- *
- * Временный статический источник: на legacy-сайте их отдавал Advanced Ads
- * (`advanced_ads` + Advanced Ads Slider), в API эндпоинта баннеров ещё нет.
- * Когда backend добавит `GET /api/banners`, заменить константу на `useApiFetch`
- * с нормализатором — компонент `BannerSlider` принимает уже готовый список.
+ * Запасные баннеры правой колонки (240×480), если `GET /api/banners?placement=right`
+ * вернул пустой список или ошибку. Картинки — тот же S3, что у новостей.
  */
 export const ryazpressaHomeBanners: Banner[] = [
   {
@@ -119,4 +115,6 @@ export const ryazpressaSocialLinks: SocialLink[] = [
   { network: 'telegram', label: 'Telegram', href: 'https://t.me/ryazpressa' },
   { network: 'vk', label: 'ВКонтакте', href: 'https://vk.com/club67072912' },
   { network: 'ok', label: 'Одноклассники', href: 'https://www.ok.ru/idpressa' },
+  { network: 'max', label: 'Макс', href: 'https://max.ru/channel_idpressa' },
+  { network: 'dzen', label: 'Дзен', href: 'https://dzen.ru/ryazpressa' },
 ]

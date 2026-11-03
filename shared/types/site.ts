@@ -40,7 +40,7 @@ export interface SiteNavItem {
 }
 
 /** Соцсеть редакции: определяет иконку в блоке ссылок. */
-export type SocialNetwork = 'telegram' | 'vk' | 'ok'
+export type SocialNetwork = 'telegram' | 'vk' | 'ok' | 'max' | 'dzen'
 
 /** Ссылка на соцсеть редакции (сайдбар главной). */
 export interface SocialLink {

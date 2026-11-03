@@ -1,3 +1,4 @@
+import { normalizeBannersListResponse } from './normalizeBannersApi'
 import {
   districtDetailSlugFromPath,
   normalizeDistrictDetailResponse,
@@ -26,6 +27,10 @@ export function contractApiPath(pathSegment: string): string {
 /** Нормализация ответа бэкенда к контракту фронта (как Nitro `proxyApiRequest`). */
 export function transformClientApiResponse(contractPath: string, raw: unknown): unknown {
   const pathname = contractApiPath(contractPath)
+
+  if (pathname === '/api/banners') {
+    return normalizeBannersListResponse(raw)
+  }
 
   if (pathname === '/api/news') {
     return normalizePostsListResponse(raw)
