@@ -1,5 +1,3 @@
-# install → verify → generate (статический SPA). Node 22, pnpm из packageManager.
-
 image: node:22-bookworm
 
 variables:
@@ -45,6 +43,7 @@ generate:
 
 deploy:
   stage: deploy
+  interruptible: false
   before_script:
     - source ~/.bashrc
   script:
@@ -52,9 +51,14 @@ deploy:
     - git fetch ${CI_REPOSITORY_URL} ${CI_COMMIT_BRANCH}
     - git reset --hard FETCH_HEAD
     - git clean -fd
+    - pnpm install --frozen-lockfile
     - pnpm generate
+  environment:
+    name: staging
+    url: https://web.ryazpressa.ru
+  resource_group: pressahub-root
   rules:
-    - if: $CI_COMMIT_BRANCH == "master"
+    - if: $CI_COMMIT_BRANCH == "develop"
   tags:
     - shell
     - ryazan
