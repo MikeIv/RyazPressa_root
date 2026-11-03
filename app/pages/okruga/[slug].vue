@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useSectionDetailBreadcrumbs } from '~/composables/useBreadcrumbs'
+import { getDistrictLogo } from '#shared/constants/districtLogos'
 import type { District, DistrictDetail, ListResponse } from '#shared/types/api'
 
 definePageMeta({
@@ -40,6 +41,8 @@ const isUnknownDistrict = computed(
   () => Boolean(districtsList.value && !catalogItem.value && !pending.value && !error.value),
 )
 
+const districtLogo = computed(() => (district.value ? getDistrictLogo(district.value) : undefined))
+
 useHead({
   title: () => district.value?.name ?? 'Округ',
 })
@@ -55,6 +58,15 @@ const breadcrumbs = useSectionDetailBreadcrumbs('okruga', () => district.value?.
 
     <template v-else-if="district">
       <header :class="$style.header">
+        <img
+          v-if="districtLogo"
+          :src="districtLogo.src"
+          :alt="districtLogo.alt"
+          :width="districtLogo.width"
+          :height="districtLogo.height"
+          :class="$style.logo"
+          decoding="async"
+        />
         <h1 :class="$style.title">{{ district.name }}</h1>
         <p v-if="district.description" :class="$style.desc">{{ district.description }}</p>
       </header>
@@ -88,6 +100,16 @@ const breadcrumbs = useSectionDetailBreadcrumbs('okruga', () => district.value?.
 
 .header {
   margin-bottom: var(--fs-space-4);
+}
+
+.logo {
+  display: block;
+  width: auto;
+  max-width: min(100%, 320px);
+  height: auto;
+  max-height: clamp(56px, 10vw, 88px);
+  margin-bottom: var(--fs-space-2);
+  object-fit: contain;
 }
 
 .title {
