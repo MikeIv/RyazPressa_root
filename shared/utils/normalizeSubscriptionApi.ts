@@ -77,6 +77,16 @@ export function normalizePapersListResponse(raw: unknown): ListResponse<Paper> {
   return { data }
 }
 
+/** Id тарифа и изданий в форме — строки; в `order.order` уходят целыми числами. */
+function toOrderId(value: string): number {
+  const trimmed = value.trim()
+  if (!/^\d+$/.test(trimmed)) {
+    throw new Error('Invalid order id')
+  }
+
+  return Number(trimmed)
+}
+
 export function buildPaperOrderRequest(params: {
   email: string
   tariffId: string
@@ -85,9 +95,9 @@ export function buildPaperOrderRequest(params: {
 }): PaperOrderRequest {
   return {
     email: params.email.trim(),
-    type: params.tariffId,
+    type: toOrderId(params.tariffId),
     dt: formatIsoDateRu(params.startDateIso),
-    paper: params.paperIds,
+    paper: params.paperIds.map((paperId) => toOrderId(paperId)),
   }
 }
 

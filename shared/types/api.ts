@@ -167,15 +167,15 @@ export interface Paper {
   title: string
 }
 
-/** Тело заказа подписки (`POST /api/order`); поля повторяют legacy-форму `#order_form`. */
+/** Тело заказа подписки (`POST /api/order`, `order.order`). `type` и `paper` — целые id. */
 export interface PaperOrderRequest {
   email: string
   /** ID тарифа. */
-  type: string
+  type: number
   /** Дата начала в формате `DD.MM.YYYY`. */
   dt: string
   /** ID выбранных изданий. */
-  paper: string[]
+  paper: number[]
 }
 
 /**
