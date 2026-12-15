@@ -33,20 +33,14 @@
   border-radius: var(--site-radius-md);
 
   @include mx.from-tablet {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: var(--fs-space-3);
     padding: var(--fs-space-3);
-    align-items: stretch;
   }
 }
 
 .media {
   width: 100%;
-  min-height: 180px;
-
-  @include mx.from-tablet {
-    min-height: 220px;
-  }
+  aspect-ratio: 16 / 9;
 }
 
 .body {
@@ -54,12 +48,5 @@
   flex-direction: column;
   gap: var(--fs-space-2);
   min-width: 0;
-  min-height: 100%;
-  justify-content: flex-start;
-
-  > :last-child {
-    margin-top: auto;
-    padding-top: var(--fs-space-2);
-  }
 }
 </style>

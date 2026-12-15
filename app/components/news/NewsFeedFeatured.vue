@@ -57,10 +57,8 @@ const { excerpt } = useNewsExcerpt(() => props.item)
   }
 
   @include mx.from-tablet {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: var(--fs-space-3);
     padding: var(--fs-space-3);
-    align-items: stretch;
   }
 }
 
@@ -87,7 +85,6 @@ const { excerpt } = useNewsExcerpt(() => props.item)
   flex-direction: column;
   gap: var(--fs-space-1);
   min-width: 0;
-  min-height: 100%;
 }
 
 .category {
@@ -122,8 +119,6 @@ const { excerpt } = useNewsExcerpt(() => props.item)
 }
 
 .date {
-  margin: auto 0 0;
-  padding-top: var(--fs-space-2);
   font-size: var(--fs-text-sm);
   color: var(--fs-color-text-muted);
   text-transform: capitalize;

@@ -114,7 +114,6 @@ export const ryazpressaHomeBanners: Banner[] = [
 
 /** Соцсети редакции — ссылки со старого сайта (блок под баннерами на главной). */
 export const ryazpressaSocialLinks: SocialLink[] = [
-  { network: 'telegram', label: 'Telegram', href: 'https://t.me/ryazpressa' },
   { network: 'vk', label: 'ВКонтакте', href: 'https://vk.com/club67072912' },
   { network: 'ok', label: 'Одноклассники', href: 'https://www.ok.ru/idpressa' },
   { network: 'max', label: 'Макс', href: 'https://max.ru/channel_idpressa' },

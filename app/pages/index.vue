@@ -110,16 +110,17 @@ useHead({
     <h1 class="visually-hidden">{{ site?.name ?? 'Главная' }}</h1>
 
     <section
-      :class="[$style.homeGrid, $style.homeGridWithAside]"
+      :class="$style.homeGrid"
       aria-labelledby="news-feed-heading"
       :aria-busy="pending"
     >
       <h2 id="news-feed-heading" class="visually-hidden">Лента новостей</h2>
       <p class="visually-hidden" role="status">{{ pending ? 'Загрузка ленты новостей' : '' }}</p>
 
+      <NewsFeedNow v-if="pending || featured" :class="$style.nowRow" />
+
       <template v-if="pending">
         <div :class="$style.featuredBlock">
-          <NewsFeedNow />
           <NewsFeedFeaturedSkeleton />
         </div>
         <div :class="$style.listBlock">
@@ -132,7 +133,6 @@ useHead({
         <p v-else-if="!allNews.length" :class="$style.status">Новостей в ленте пока нет.</p>
 
         <div v-if="featured" :class="$style.featuredBlock">
-          <NewsFeedNow />
           <NewsFeedFeatured :item="featured" />
         </div>
         <div v-if="displayedList.length" :class="$style.listBlock">
@@ -172,37 +172,34 @@ useHead({
   }
 }
 
-/* По умолчанию: featured + list на всю ширину; ryazpressa — колонка aside справа */
+/* Узкий экран — столбик. С desktop колонка баннеров справа от главной и ленты. */
 .homeGrid {
   display: grid;
   gap: var(--fs-space-3);
   min-width: 0;
   grid-template-areas:
-    'featured'
-    'list';
-
-  @include mx.from-desktop {
-    gap: var(--fs-space-4);
-    align-items: start;
-  }
-}
-
-.homeGridWithAside {
-  grid-template-areas:
+    'now'
     'featured'
     'list'
     'aside';
 
   @include mx.from-desktop {
+    gap: var(--fs-space-4);
+    align-items: start;
     grid-template-columns: minmax(0, 1fr) 300px;
     grid-template-areas:
-      'featured featured'
+      'now now'
+      'featured aside'
       'list aside';
 
     @media (min-width: #{bp.$desktopMedium}) {
       grid-template-columns: minmax(0, 1fr) 340px;
     }
   }
+}
+
+.nowRow {
+  grid-area: now;
 }
 
 .status {
@@ -263,9 +260,6 @@ useHead({
 }
 
 .featuredBlock {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fs-space-2);
   grid-area: featured;
 }
 
