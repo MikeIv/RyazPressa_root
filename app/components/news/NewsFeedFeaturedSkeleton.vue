@@ -40,6 +40,7 @@
 
 .media {
   width: 100%;
+  max-height: var(--featured-image-max-height, 440px);
   aspect-ratio: 16 / 9;
 }
 

@@ -215,6 +215,8 @@ useHead({
 
 /* Узкий экран — столбик. С desktop колонка баннеров справа от главной и ленты. */
 .homeGrid {
+  --featured-image-max-height: 440px;
+
   display: grid;
   gap: var(--fs-space-3);
   min-width: 0;
@@ -311,5 +313,10 @@ useHead({
   gap: var(--fs-space-3);
   min-width: 0;
   grid-area: aside;
+
+  /* Картинка главной новости начинается ниже верха карточки на её padding */
+  @include mx.from-desktop {
+    margin-top: var(--fs-space-3);
+  }
 }
 </style>

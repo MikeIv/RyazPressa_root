@@ -152,6 +152,8 @@ watch([() => props.items.length, prefersReducedMotion], () => {
 </template>
 
 <style module lang="scss">
+@use '~/assets/styles/tools/mixins' as mx;
+
 .slider {
   display: flex;
   flex-direction: column;
@@ -162,12 +164,19 @@ watch([() => props.items.length, prefersReducedMotion], () => {
 .list {
   position: relative;
   width: 100%;
-  /* Баннеры legacy-сайта — 240×480: держим натуральную ширину и пропорцию 1:2 */
+  /* До desktop — 240×480, как на старом сайте */
   max-width: 240px;
   aspect-ratio: 1 / 2;
   margin: 0 auto;
   padding: 0;
   list-style: none;
+
+  @include mx.from-desktop {
+    width: min(280px, 100%);
+    max-width: none;
+    height: var(--featured-image-max-height, 440px);
+    aspect-ratio: auto;
+  }
 }
 
 .slide {

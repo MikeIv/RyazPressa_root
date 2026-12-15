@@ -63,8 +63,10 @@ const { excerpt } = useNewsExcerpt(() => props.item)
 }
 
 .media {
+  width: 100%;
   min-width: 0;
-  max-width: 100%;
+  max-height: var(--featured-image-max-height, 440px);
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--site-radius-md);
   background: var(--fs-color-surface-alt);
@@ -73,11 +75,8 @@ const { excerpt } = useNewsExcerpt(() => props.item)
 .image {
   display: block;
   width: 100%;
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: cover;
-  vertical-align: middle;
 }
 
 .body {
