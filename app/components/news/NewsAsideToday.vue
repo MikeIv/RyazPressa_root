@@ -46,12 +46,6 @@ const { articlePath } = useNewsArticlePath()
 .aside {
   min-width: 0;
   max-width: 100%;
-
-  @include mx.from-desktop {
-    position: sticky;
-    top: 120px;
-    align-self: start;
-  }
 }
 
 .panel {

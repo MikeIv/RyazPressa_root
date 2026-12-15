@@ -35,6 +35,15 @@ export function formatNowTime(date: Date): string {
   }).format(date)
 }
 
+/** Дата сайдбара: «03.12.2026». */
+export function formatNewsDateNumeric(iso: IsoDateTime): string {
+  return new Intl.DateTimeFormat('ru-RU', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(new Date(iso))
+}
+
 /** Краткая дата в ленте: «19 мая». */
 export function formatNewsDateShort(iso: IsoDateTime): string {
   return new Intl.DateTimeFormat('ru-RU', {

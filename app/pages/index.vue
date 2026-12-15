@@ -1,7 +1,14 @@
 <script setup lang="ts">
-import type { Banner, ListResponse, NewsItem, PaginatedMeta, PaginatedResponse } from '#shared/types/api'
+import type {
+  Banner,
+  ListResponse,
+  NewsItem,
+  NewsListParams,
+  PaginatedMeta,
+  PaginatedResponse,
+} from '#shared/types/api'
 
-import { ryazpressaHomeBanners, ryazpressaSocialLinks } from '#shared/sites/ryazpressa'
+import { ryazpressaHomeBanners, ryazpressaHomeRubrics, ryazpressaSocialLinks } from '#shared/sites/ryazpressa'
 import { useApi, useApiFetch } from '~/composables/useApi'
 import { useSiteConfig } from '~/composables/useSiteConfig'
 
@@ -10,6 +17,7 @@ const api = useApi()
 
 /** Главная новость + блок «Популярные» (ryazpressa) не входят в основную сетку. */
 const HOME_ASIDE_COUNT = 2
+const HOME_RUBRIC_SIZE = 3
 const HOME_LIST_BATCH = 8
 const HOME_FEED_PAGE_SIZE = 20
 
@@ -42,6 +50,31 @@ const allNews = computed(() => data.value?.data ?? [])
 const hasError = computed(() => Boolean(error.value))
 const featured = computed(() => allNews.value[0] ?? null)
 const popularNews = computed(() => allNews.value.slice(1, 1 + HOME_ASIDE_COUNT))
+
+const rubricRequests = ryazpressaHomeRubrics.map((rubric) => {
+  const query: NewsListParams = {
+    perPage: HOME_RUBRIC_SIZE,
+    ...(rubric.filter === 'tag' ? { tag: rubric.slug } : { category: rubric.slug }),
+  }
+
+  return {
+    rubric,
+    request: useApiFetch<PaginatedResponse<NewsItem>>('/api/news', {
+      query,
+      key: `home-rubric-${rubric.slug}`,
+    }),
+  }
+})
+
+const homeRubrics = computed(() =>
+  rubricRequests.map(({ rubric, request }) => ({
+    slug: rubric.slug,
+    title: rubric.title,
+    pending: request.pending.value,
+    error: Boolean(request.error.value),
+    items: (request.data.value?.data ?? []).slice(0, HOME_RUBRIC_SIZE),
+  })),
+)
 
 const listNews = ref<NewsItem[]>([])
 const listMeta = ref<PaginatedMeta | null>(null)
@@ -154,6 +187,14 @@ useHead({
         <AppSocialLinks :links="ryazpressaSocialLinks" />
         <NewsAsideTodaySkeleton v-if="pending" />
         <NewsAsideToday v-else :items="popularNews" :error="hasError" />
+        <NewsAsideRubric
+          v-for="rubric in homeRubrics"
+          :key="rubric.slug"
+          :heading="rubric.title"
+          :items="rubric.items"
+          :pending="rubric.pending"
+          :error="rubric.error"
+        />
       </div>
     </section>
   </div>
@@ -263,7 +304,7 @@ useHead({
   grid-area: featured;
 }
 
-/* Правая колонка: баннеры → соцсети → «Популярные новости» — порядок legacy-сайта */
+/* Правая колонка: баннеры → соцсети → «Популярные» → рубрики — порядок legacy-сайта */
 .aside {
   display: flex;
   flex-direction: column;

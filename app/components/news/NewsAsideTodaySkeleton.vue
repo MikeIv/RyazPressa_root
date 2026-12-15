@@ -15,17 +15,9 @@
 </template>
 
 <style module lang="scss">
-@use '~/assets/styles/tools/mixins' as mx;
-
 .aside {
   min-width: 0;
   max-width: 100%;
-
-  @include mx.from-desktop {
-    position: sticky;
-    top: 120px;
-    align-self: start;
-  }
 }
 
 .panel {

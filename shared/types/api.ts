@@ -59,6 +59,8 @@ export interface NewsListParams {
   page?: number
   perPage?: number
   category?: string
+  /** Слаг тега, например `sila-ryazani`. */
+  tag?: string
   district?: string
   /** Только сегодня и вчера (блок «Главное сегодня»). */
   period?: NewsListPeriod

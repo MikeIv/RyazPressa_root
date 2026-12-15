@@ -112,6 +112,12 @@ export const ryazpressaHomeBanners: Banner[] = [
   },
 ]
 
+/** Рубрики правой колонки главной, под блоком «Популярные новости». */
+export const ryazpressaHomeRubrics = [
+  { slug: 'sila-ryazani', title: 'Сила Рязани', filter: 'tag' },
+  { slug: 'vybiraj-svoe', title: 'Выбирай свое', filter: 'category' },
+] as const
+
 /** Соцсети редакции — ссылки со старого сайта (блок под баннерами на главной). */
 export const ryazpressaSocialLinks: SocialLink[] = [
   { network: 'vk', label: 'ВКонтакте', href: 'https://vk.com/club67072912' },
